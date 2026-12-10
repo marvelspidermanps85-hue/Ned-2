@@ -8,8 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack project
-        run: unzip -q -o PortBay_Build_0_4.zip -d _build
+      - name: Unpack newest project zip
+        run: |
+          ZIP=$(ls PortBay_Build_*.zip | sort -V | tail -1)
+          echo "Building from $ZIP"
+          unzip -q -o "$ZIP" -d _build
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
